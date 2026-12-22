@@ -3,66 +3,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Folder Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Source+Serif+4:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#faf9f5;--fg:#1f1e1d;--mut:#73726c;--card:#fff;--ac:#c15f3c;--ln:#e8e6dc;--ub:#f0eee6}
-@media(prefers-color-scheme:dark){:root{--bg:#262624;--fg:#f0eee6;--mut:#9a988f;--card:#30302e;--ln:#3d3d3a;--ub:#353533}}
+:root{--bg:#faf9f5;--fg:#141413;--mut:#73726c;--card:#fff;--ac:#c96442;--ln:#e8e6dc;--ub:#f0eee6;
+--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+--serif:"Source Serif 4","Noto Serif KR","Iowan Old Style","Apple SD Gothic Neo",Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#262624;--fg:#f5f4ef;--mut:#a3a199;--card:#30302e;--ln:#40403c;--ub:#3a3936}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}
-body{font:16px/1.55 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
-button{font:inherit;color:inherit;background:none;border:0;padding:0}
-header{display:flex;align-items:center;gap:6px;padding:8px 10px}
-header button{width:40px;height:40px;font-size:20px;border-radius:50%}
-#ttl{flex:1;text-align:center;font-family:Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#log{flex:1;overflow:auto;padding:8px 16px;display:flex;flex-direction:column;gap:16px}
-.u{align-self:flex-end;max-width:85%;background:var(--ub);padding:9px 14px;border-radius:18px;white-space:pre-wrap;word-break:break-word}
-.a{word-break:break-word;white-space:pre-wrap}.a pre{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px;overflow:auto;font-size:13px;margin:6px 0}
-.a code{background:var(--ub);padding:1px 4px;border-radius:4px;font-size:14px}.a pre code{background:none;padding:0}
-.t{color:var(--mut);font-size:13px}
-.hi{margin:auto;text-align:center;font-family:Georgia,serif;font-size:26px}.hi i{display:block;color:var(--ac);font-style:normal;font-size:36px}.hi p{font:14px system-ui;color:var(--mut)}
-#comp{padding:6px 12px calc(10px + env(safe-area-inset-bottom))}
-.box{background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:10px 12px;box-shadow:0 2px 10px #0000000d}
-textarea{width:100%;border:0;outline:0;background:none;color:inherit;font:inherit;resize:none;max-height:140px;height:28px}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-.pill{font-size:14px;color:var(--mut);padding:5px 10px;border-radius:14px}
-#sd{width:36px;height:36px;border-radius:50%;background:var(--ac);color:#fff;font-size:18px}
+body{font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;align-items:center;padding:6px 8px}
+header button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}header button:active{background:var(--ub)}
+#ttl{flex:1;text-align:center;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+#log{flex:1;overflow:auto;padding:8px max(18px,calc((100% - 720px)/2));display:flex;flex-direction:column;gap:20px}
+.u{align-self:flex-end;max-width:85%;background:var(--ub);padding:10px 16px;border-radius:20px;white-space:pre-wrap;word-break:break-word}
+.a{font-family:var(--serif);font-size:17px;line-height:1.65;word-break:break-word}.at{white-space:pre-wrap}
+.a b{font-weight:600}.a .hd{display:block;font-size:18px;margin-top:6px}.a a{color:var(--ac)}
+.a pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--ub);border-radius:10px;padding:12px;overflow:auto;font-size:13px;line-height:1.5;margin:8px 0;white-space:pre}
+.a code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--ub);padding:1px 5px;border-radius:5px;font-size:.85em}.a pre code{background:none;padding:0;font-size:inherit}
+.ax{display:flex;margin-top:2px;color:var(--mut)}.cp{width:34px;height:34px;display:grid;place-items:center;border-radius:8px}.cp.ok{color:var(--ac)}
+.t{color:var(--mut);font-size:13px}.t a{color:var(--ac)}.th .spin{display:inline-block;color:var(--ac);font-size:22px;animation:sp 1.6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.hi{margin:auto;text-align:center;font-family:var(--serif);font-size:30px;line-height:1.25;font-weight:400}.hi i{display:block;color:#d97757;font-style:normal;font-size:44px;margin-bottom:10px}.hi p{font:400 14px var(--sans);color:var(--mut);margin:10px 0 0}
+#comp{padding:6px max(12px,calc((100% - 720px)/2 + 4px)) calc(8px + env(safe-area-inset-bottom))}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:26px;padding:12px 10px 8px 16px;box-shadow:0 4px 20px #0000000d}
+textarea{width:100%;border:0;outline:0;background:none;color:inherit;font:inherit;resize:none;max-height:140px;height:28px;padding:0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:4px;gap:6px}.lf,.rt{display:flex;align-items:center;gap:4px;min-width:0}
+.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;color:var(--mut)}
+.chip{font-size:13px;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);padding:6px 10px;border-radius:16px;white-space:nowrap}
+.pill{font-size:14px;color:var(--mut);padding:6px;border-radius:14px;white-space:nowrap}
+#sd{width:34px;height:34px;border-radius:50%;background:var(--ub);color:var(--mut);display:grid;place-items:center;flex:none}#sd.on{background:var(--ac);color:#fff}
+@media(max-width:350px){.chip{padding:6px 8px;font-size:12px}}
 #ov{position:fixed;inset:0;background:#0006;display:none;z-index:5}
-#dr{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:340px;background:var(--bg);z-index:6;transform:translateX(-100%);transition:.2s;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+#dr{position:fixed;top:0;bottom:0;left:0;width:86%;max-width:340px;background:var(--bg);z-index:6;transform:translateX(-100%);transition:.2s;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));box-shadow:4px 0 24px #00000026}
 #dr.o{transform:none}
-#dr h3{font-family:Georgia,serif;font-weight:500;margin:4px 6px 10px}
-.nb{background:var(--ac);color:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:8px}
-#sr{width:100%;padding:9px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:inherit;font:inherit;margin-bottom:6px}
+.dh{font-family:var(--serif);font-size:20px;font-weight:500;margin:4px 8px 10px;display:flex;align-items:center;gap:8px}.dh i{color:#d97757;font-style:normal}
+.nr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;font-weight:500;width:100%;text-align:left}.nr:active{background:var(--ub)}
+.ni{width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center}
+#sr{width:100%;padding:9px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:inherit;font:inherit;margin:6px 0}
+.lb{font-size:12px;color:var(--mut);margin:8px 8px 4px;font-weight:500}
 #cl{flex:1;overflow:auto}.ci{display:flex;align-items:center;border-radius:10px}.ci.on{background:var(--ub)}
-.ci span{flex:1;padding:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px}.ci b{padding:10px;color:var(--mut);font-weight:400}
+.ci span{flex:1;padding:10px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px}.ci b{padding:10px;color:var(--mut);font-weight:400;font-size:13px}
 .ft{border-top:1px solid var(--ln);padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}
-.ft button{border:1px solid var(--ln);border-radius:10px;padding:7px 10px;font-size:14px;background:var(--card)}
-.ft small{width:100%;color:var(--mut)}
-#sh{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;z-index:7;transform:translateY(110%);transition:.2s;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
-#sh.o{transform:none}.mi{display:flex;justify-content:space-between;padding:12px 8px;border-radius:12px}.mi small{display:block;color:var(--mut)}
-dialog{border:1px solid var(--ln);border-radius:16px;background:var(--card);color:var(--fg);width:min(92vw,400px)}
+.ft button{border:1px solid var(--ln);border-radius:10px;padding:7px 10px;font-size:14px;background:var(--card)}.ft small{width:100%;color:var(--mut)}
+#sh{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;z-index:7;transform:translateY(110%);transition:.2s;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+#sh.o{transform:none}.mi{display:flex;justify-content:space-between;align-items:center;padding:12px 8px;border-radius:12px;font-weight:500}.mi small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.sw{width:42px;height:24px;border-radius:12px;background:var(--ln);position:relative;flex:none}.sw:after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}.sw.on{background:var(--ac)}.sw.on:after{left:20px}
+dialog{border:1px solid var(--ln);border-radius:16px;background:var(--card);color:var(--fg);width:min(92vw,400px)}dialog h3{font-family:var(--serif);font-weight:500}
 dialog input{width:100%;font:inherit;padding:10px;margin:6px 0 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:inherit}
 dialog button{border:1px solid var(--ln);border-radius:10px;padding:8px 14px}dialog .p{background:var(--ac);color:#fff;border-color:var(--ac)}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;font-size:15px}
 .yn{display:flex;gap:8px;margin:10px 0}.yn button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--ln)}.yn .y{background:var(--ac);color:#fff;border-color:var(--ac)}
 .card small{color:var(--mut)}
-#bud{margin:6px 6px 0;font-size:12px;color:var(--mut);display:flex;gap:8px}
+#bud{margin:6px 8px 0;font-size:12px;color:var(--mut);display:flex;gap:8px}
 </style></head><body>
-<header><button id="mn">☰</button><div id="ttl">새 채팅</div><button id="nw">✎</button></header>
+<header><button id="mn" aria-label="메뉴"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg></button><div id="ttl">새 채팅</div><button id="nw" aria-label="새 채팅"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a1.8 1.8 0 0 1 2.5 2.5L12 15l-3.5 1 1-3.5z"/></svg></button></header>
 <div id="log"></div>
-<div id="comp"><div class="box"><textarea id="q" placeholder="Claude에게 물어보기"></textarea>
-<div class="row"><div style="display:flex;gap:4px"><button class="pill" id="md"></button><button class="pill" id="fo"></button></div><button id="sd">↑</button></div></div><div id="bud"></div></div>
+<div id="comp"><div class="box"><textarea id="q" placeholder="Claude에게 질문하기"></textarea>
+<div class="row"><div class="lf"><button class="ib" id="pl" aria-label="추가"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="chip" id="fo"></button><button class="chip" id="ws"></button></div><div class="rt"><button class="pill" id="md"></button><button id="sd" aria-label="보내기"><svg width="20" height="20" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div></div><div id="bud"></div></div>
 <div id="ov"></div>
-<div id="dr"><h3>✺ Folder Agent</h3><button class="nb" id="nb">＋ 새 채팅</button>
-<input id="sr" placeholder="채팅 검색"><div id="cl"></div>
+<div id="dr"><div class="dh"><i>✺</i>Folder Agent</div><button class="nr" id="nb"><span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M12 5v14M5 12h14"/></svg></span>새 채팅</button>
+<input id="sr" placeholder="채팅 검색"><div class="lb">최근 채팅</div><div id="cl"></div>
 <div class="ft"><small id="fn">작업 폴더</small><button id="bo">앱 내부 폴더</button><button id="bp">기기 폴더 선택</button><button id="ib">가져오기</button><button id="dl">내려받기</button><button id="bk">API 키</button>
-<input type="file" id="imp" multiple hidden><small>버전 v4 · 2026-12-21</small></div></div>
+<input type="file" id="imp" multiple hidden><small>버전 v7 · 2026-12-21</small></div></div>
 <div id="sh"></div>
 <dialog id="ds"><h3>API 키</h3><input id="k" type="password" placeholder="sk-ant-..."><button class="p" id="sv">저장</button> <button id="x">닫기</button></dialog>
 <script>
 const $=s=>document.querySelector(s),L=localStorage;
-const MODELS=[['Sonnet 5.5','claude-sonnet-5-5','균형 잡힌 기본 모델'],['Opus 5.5','claude-opus-5-5','복잡한 작업에 강함'],['Haiku 5.5','claude-haiku-5-5','빠르고 가벼움'],['Fable 5.2','claude-fable-5-2','최상위 성능']];
+const MODELS=[['Sonnet 5.5','claude-sonnet-5-5','균형 잡힌 기본 모델'],['Opus 5.5','claude-opus-5-5','복잡한 작업에 강함'],['Haiku 5.5','claude-haiku-5-5','빠르고 가벼움']];
 let root,cdir,chats=[],cur,busy=false;
-const mn=id=>(MODELS.find(m=>m[1]===id)||MODELS[0])[0],dm=()=>L.model||MODELS[0][1];
+const mn=id=>(MODELS.find(m=>m[1]===id)||MODELS[0])[0],dm=()=>MODELS.some(m=>m[1]===L.model)?L.model:MODELS[0][1];
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const md=s=>esc(s).replace(/```\w*\n?([\s\S]*?)```/g,'<pre><code>$1</code></pre>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');
+const md=s=>{const cb=[];let h=esc(s).replace(/```\w*\n?([\s\S]*?)```/g,(m,c)=>{cb.push(c.replace(/\n$/,''));return'\u0001'+(cb.length-1)+'\u0001'});
+ h=h.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/^#{1,4}[ \t]+(.+)(\n|$)/gm,'<b class="hd">$1</b>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^[ \t]*[-*][ \t]+/gm,'• ').replace(/(^|[^*\w])\*([^*\n]+)\*(?![*\w])/g,'$1<i>$2</i>').replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s"']+)\)/g,'<a href="$2" target="_blank">$1</a>');
+ return h.replace(/\u0001(\d+)\u0001/g,(m,i)=>'<pre><code>'+cb[i]+'</code></pre>')};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 async function init(){
@@ -81,7 +97,7 @@ function list(){const t=$('#sr').value.toLowerCase(),el=$('#cl');el.innerHTML=''
   d.lastChild.onclick=async()=>{if(!confirm('이 채팅을 삭제할까요?'))return;chats=chats.filter(x=>x!==c);try{await cdir.removeEntry(c.id+'.json')}catch(e){}if(c===cur)newChat();else list()};
   el.append(d)}}
 function add(it){const d=document.createElement('div');
- if(it.r==='u'){d.className='u';d.textContent=(it.f?'📁 ':'')+it.t}else if(it.r==='a'){d.className='a';d.innerHTML=md(it.t)}
+ if(it.r==='u'){d.className='u';d.textContent=(it.f?'📁 ':'')+it.t}else if(it.r==='a'){d.className='a';d.innerHTML='<div class="at">'+md(it.t)+'</div><div class="ax"><button class="cp" aria-label="복사"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>';d.querySelector('.cp').onclick=e=>{try{navigator.clipboard.writeText(it.t)}catch(x){}const b=e.currentTarget;b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}}
  else if(it.r==='e'){d.className='t';d.innerHTML=it.t}else{d.className='t';d.textContent='🔧 '+it.n+' '+JSON.stringify(it.i).slice(0,50)}
  $('#log').append(d);$('#log').scrollTop=1e9;return d}
 function render(){$('#ttl').textContent=cur.title;$('#md').textContent=mn(cur.model)+' ▾';const g=$('#log');g.innerHTML='';
@@ -95,7 +111,8 @@ $('#md').onclick=()=>{const s=$('#sh');s.innerHTML='';for(const[n,id,ds]of MODEL
  d.onclick=()=>{cur.model=id;L.model=id;$('#md').textContent=n+' ▾';closeDr()};s.append(d)}s.classList.add('o');$('#ov').style.display='block'};
 $('#bk').onclick=()=>{$('#k').value=L.key||'';$('#ds').showModal()};$('#x').onclick=()=>$('#ds').close();
 $('#sv').onclick=()=>{L.key=$('#k').value.trim();$('#ds').close()};
-$('#q').oninput=e=>{e.target.style.height='28px';e.target.style.height=e.target.scrollHeight+'px'};
+const sdState=()=>$('#sd').classList.toggle('on',!!$('#q').value.trim());
+$('#q').oninput=e=>{e.target.style.height='28px';e.target.style.height=e.target.scrollHeight+'px';sdState()};
 
 /* workspace */
 const fl=()=>{};
@@ -122,14 +139,14 @@ const T=(name,description,props,req)=>({name,description,input_schema:{type:'obj
 const TOOLS=[T('list_files','폴더 안 파일 목록',[],[]),T('read_file','파일 읽기',['path'],['path']),T('write_file','파일 전체 쓰기(새 파일 포함)',['path','content'],['path','content']),T('edit_file','파일의 문자열 1곳 교체',['path','old','new'],['path','old','new']),T('search','정규식으로 파일 내용 검색',['pattern'],['pattern'])];
 
 /* 비용 모니터링 / 30일 $30 한도 (단가: 입력, 출력, 캐시읽기, 캐시쓰기 per 1M tokens) */
-const PR={'claude-sonnet-5-5':[2,10,.1,2.5],'claude-opus-5-5':[4,20,.2,5],'claude-haiku-5-5':[.1,.5,.01,.125],'claude-fable-5-2':[8,40,.2,10]},CAP=30,KRW=40000;
+const PR={'claude-sonnet-5-5':[2,10,.1,2.5],'claude-opus-5-5':[4,20,.2,5],'claude-haiku-5-5':[.1,.5,.01,.125]},CAP=30,KRW=40000;
 const fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function bl(){let b;try{b=JSON.parse(L.bud)}catch(e){}if(!b)b={balance:90,start:'2026-12-21',limit:CAP,spent:0,topups:0};
  const t=new Date();t.setHours(0,0,0,0);let s=new Date(b.start+'T00:00:00');
  for(;;){const e=new Date(s);e.setDate(e.getDate()+30);if(t<e)break;s=e;b.start=fd(s);b.spent=0;b.limit=CAP;b.topups=0}return b}
 const bs=b=>{L.bud=JSON.stringify(b);bar()};
 function cost(m,u){let[pi,po,pr,pw]=PR[m]||PR['claude-sonnet-5-5'];const i=u.input_tokens||0;if(m==='claude-haiku-5-5'&&i>1e5)[pi,po,pr,pw]=[.5,2.5,.05,.625];
- return(i*pi+(u.output_tokens||0)*po+(u.cache_read_input_tokens||0)*pr+(u.cache_creation_input_tokens||0)*pw)/1e6}
+ return(i*pi+(u.output_tokens||0)*po+(u.cache_read_input_tokens||0)*pr+(u.cache_creation_input_tokens||0)*pw)/1e6+((u.server_tool_use&&u.server_tool_use.web_search_requests)||0)*0.01}
 const addCost=c=>{const b=bl();b.spent+=c;b.balance-=c;bs(b)},blocked=()=>{const b=bl();return b.spent>=b.limit};
 const topup=()=>{const b=bl();b.limit+=CAP;b.balance+=CAP;b.topups++;bs(b)};
 function bar(){const b=bl();$('#bud').innerHTML=`<span>💳 잔여 <b>$${b.balance.toFixed(2)}</b></span><span>· 30일 한도 $${b.spent.toFixed(2)} / $${b.limit}</span>`}
@@ -143,7 +160,7 @@ function showBud(){const b=bl(),s=new Date(b.start+'T00:00:00'),e=new Date(s);e.
 <div style="display:flex;gap:8px;padding:0 8px"><input id="adj" type="number" step="0.01" value="${b.balance.toFixed(2)}" style="flex:1;padding:9px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:inherit;font:inherit"><button id="ap" class="pill" style="background:var(--ac);color:#fff">잔액 보정</button></div>
 <p style="color:var(--mut);font-size:12px;margin:8px">토큰 사용량 × 공식 단가로 계산한 추정치입니다. 실제 잔액은 Claude Platform의 Billing에서 확인하세요.</p>`;
  $('#ap').onclick=()=>{const b=bl();b.balance=parseFloat($('#adj').value)||0;bs(b);showBud()};g.classList.add('o');$('#ov').style.display='block'}
-function askTopup(t){const b=bl();$('.hi')?.remove();$('#q').value='';$('#q').style.height='28px';
+function askTopup(t){const b=bl();$('.hi')?.remove();$('#q').value='';$('#q').style.height='28px';sdState();
  const d=document.createElement('div');d.className='card';
  d.innerHTML=`<div>이번 30일 사용 한도 $${b.limit}를 모두 사용해 더 이상 질문할 수 없습니다.<br>추가 질문을 하려면 ${KRW.toLocaleString()}원(≈$${CAP})을 충전해야 합니다. 충전하시겠습니까?</div><div class="yn"><button class="y">예, 충전합니다</button><button class="n">아니오</button></div><small>※ 앱 내 사용 한도 관리용 · 실제 결제는 Claude Platform(platform.claude.com)에서 진행됩니다.</small>`;
  $('#log').append(d);$('#log').scrollTop=1e9;
@@ -151,25 +168,38 @@ function askTopup(t){const b=bl();$('.hi')?.remove();$('#q').value='';$('#q').st
  d.querySelector('.y').onclick=()=>{topup();d.remove();const it={r:'a',t:'✅ 충전 완료 — 사용 한도 $'+CAP+'가 추가되었습니다. 이어서 질문하세요.'};cur.log.push(it);add(it);$('#q').value=t;send()}}
 function fixApi(){const k=cur.api.findIndex(m=>m.role==='assistant'&&Array.isArray(m.content)&&m.content.some(b=>b.type==='tool_use'&&!b.id));if(k>=0)cur.api=cur.api.slice(0,Math.max(0,k-1))}
 let fm=L.fm==='1';
-const SYS_F='당신은 Claude입니다. 사용자가 작업 폴더의 파일을 다루는 질문을 했습니다. 필요하면 도구로 파일을 확인·수정하고, 변경은 필요한 만큼만 하며, 한국어로 간결히 답하세요.',SYS_G='당신은 Claude입니다. 도구를 사용하지 말고 한국어로 간결히 답하세요.';
-function setFo(){const f=$('#fo');f.textContent='📁 폴더 '+(fm?'ON':'OFF');f.style.background=fm?'var(--ac)':'';f.style.color=fm?'#fff':''}
+const dt=()=>' 오늘 날짜: '+new Date().toLocaleDateString('ko-KR'),SYS_F=()=>'당신은 Claude입니다. 사용자가 작업 폴더의 파일을 다루는 질문을 했습니다. 필요하면 도구로 파일을 확인·수정하고, 변경은 필요한 만큼만 하며, 한국어로 간결히 답하세요. 최신 정보가 필요하면 웹 검색을 쓰고 출처를 밝히세요.'+dt(),SYS_G=()=>'당신은 Claude입니다. 폴더 도구는 쓰지 말고 한국어로 간결히 답하세요. 뉴스 등 최신 정보가 필요하면 웹 검색을 사용하고 출처를 밝히세요.'+dt();
+let wm=L.wm!=='0';
+function setWs(){const f=$('#ws');f.textContent='🌐 웹';f.style.display=wm?'':'none'}
+$('#ws').onclick=()=>{wm=!wm;L.wm=wm?'1':'0';setWs()};setWs();
+function setFo(){const f=$('#fo');f.textContent='📁 폴더';f.style.display=fm?'':'none'}
 $('#fo').onclick=()=>{fm=!fm;L.fm=fm?'1':'0';setFo()};setFo();
-async function run(){const F=fm;
+function showPlus(){const g=$('#sh');
+ const row=(ic,t,ds,on,k)=>`<div class="mi" data-k="${k}"><div>${ic} ${t}<small>${ds}</small></div>${on===null?'':`<i class="sw${on?' on':''}"></i>`}</div>`;
+ g.innerHTML=row('📁','폴더 작업','작업 폴더의 파일을 읽고 수정',fm,'fo')+row('🌐','웹 검색','뉴스 등 최신 정보 검색',wm,'ws')+row('📎','파일 가져오기','작업 폴더에 파일 추가',null,'im');
+ g.querySelectorAll('.mi').forEach(r=>r.onclick=()=>{const k=r.dataset.k;if(k==='fo'){fm=!fm;L.fm=fm?'1':'0';setFo();showPlus()}else if(k==='ws'){wm=!wm;L.wm=wm?'1':'0';setWs();showPlus()}else{closeDr();$('#imp').click()}});
+ g.classList.add('o');$('#ov').style.display='block'}
+$('#pl').onclick=showPlus;
+async function run(){const F=fm,W=wm;
  for(let i=0;i<20;i++){if(i>0&&blocked()){const it={r:'e',t:'⚠️ 30일 사용 한도에 도달해 작업을 중단했습니다.'};cur.log.push(it);add(it);return}
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':L.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:cur.model,max_tokens:4096,system:F?SYS_F:SYS_G,tools:TOOLS,...(F?{}:{tool_choice:{type:'none'}}),messages:cur.api})});
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':L.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:cur.model,max_tokens:4096,system:F?SYS_F():SYS_G(),tools:[...TOOLS,...(W?[{type:'web_search_20250305',name:'web_search',max_uses:5}]:[])],...((F||W)?{}:{tool_choice:{type:'none'}}),messages:cur.api})});
   const j=await r.json();if(!r.ok)throw Error(j.error?.message||r.status);if(j.usage)addCost(cost(cur.model,j.usage));
-  const blocks=j.content,res=[];
+  const blocks=j.content,res=[],src=[];
   for(const b of j.content){
    if(b.type==='text'&&b.text.trim()){const it={r:'a',t:b.text};cur.log.push(it);add(it)}
-   if(b.type==='tool_use'){const it={r:'t',n:b.name,i:b.input};cur.log.push(it);add(it);res.push({type:'tool_result',tool_use_id:b.id,content:await tool(b.name,b.input)})}}
-  cur.api.push({role:'assistant',content:blocks});if(!res.length)return;cur.api.push({role:'user',content:res});await saveChat()}}
+   if(b.type==='tool_use'){const it={r:'t',n:b.name,i:b.input};cur.log.push(it);add(it);res.push({type:'tool_result',tool_use_id:b.id,content:F?await tool(b.name,b.input):'폴더 질문이 꺼져 있어 사용할 수 없습니다. 📁 폴더를 ON으로 바꾸세요.'})}
+   if(b.type==='server_tool_use'){const it={r:'t',n:'웹 검색',i:b.input};cur.log.push(it);add(it)}
+   if(b.type==='web_search_tool_result'&&Array.isArray(b.content))src.push(...b.content.filter(x=>x.url&&/^https?:/.test(x.url)))}
+  if(src.length){const seen=new Set(),ls=[];for(const x of src)if(!seen.has(x.url)&&ls.length<5){seen.add(x.url);ls.push(x)}
+   const it={r:'e',t:'🌐 출처: '+ls.map(x=>`<a href="${x.url.replace(/["<>]/g,'')}" target="_blank">${esc(x.title||x.url)}</a>`).join(' · ')};cur.log.push(it);add(it)}
+  cur.api.push({role:'assistant',content:blocks});if(!res.length){if(j.stop_reason==='pause_turn')continue;return}cur.api.push({role:'user',content:res});await saveChat()}}
 async function send(){
  if(busy)return;const t=$('#q').value.trim();if(!t)return;if(!L.key)return $('#bk').click();if(blocked())return askTopup(t);
- $('#q').value='';$('#q').style.height='28px';
+ $('#q').value='';$('#q').style.height='28px';sdState();
  if(cur.title==='새 채팅'){cur.title=t.slice(0,30);$('#ttl').textContent=cur.title}$('.hi')?.remove();
- fixApi();const n=cur.api.length,u={r:'u',t,f:fm};cur.log.push(u);add(u);cur.api.push({role:'user',content:t});busy=true;
- const w=document.createElement('div');w.className='t';w.textContent='생각 중…';$('#log').append(w);
- try{await run()}catch(err){cur.api.length=n;const it=/credit balance/i.test(err.message)?{r:'e',t:'⚠️ Anthropic API 크레딧이 부족해 답변할 수 없습니다. <a href="https://platform.claude.com" target="_blank">Claude Platform</a> 페이지의 Billing(결제) 메뉴에서 직접 결제로 충전한 뒤 이용하세요.'}:{r:'t',n:'오류',i:err.message};cur.log.push(it);add(it)}
+ if(!MODELS.some(m=>m[1]===cur.model)){cur.model=MODELS[0][1];$('#md').textContent=mn(cur.model)+' ▾'}fixApi();const n=cur.api.length,u={r:'u',t,f:fm};cur.log.push(u);add(u);cur.api.push({role:'user',content:t});busy=true;
+ const w=document.createElement('div');w.className='t th';w.innerHTML='<span class="spin">✺</span>';$('#log').append(w);
+ try{await run()}catch(err){cur.api.length=n;const it=/credit balance/i.test(err.message)?{r:'e',t:'⚠️ Anthropic API 크레딧이 부족해 답변할 수 없습니다. <a href="https://platform.claude.com" target="_blank">Claude Platform</a> 페이지의 Billing(결제) 메뉴에서 직접 결제로 충전한 뒤 이용하세요.'}:/web.?search/i.test(err.message)?{r:'e',t:'⚠️ 웹 검색을 사용할 수 없습니다: '+esc(err.message)+'<br>Claude Platform 설정에서 웹 검색이 허용되어 있는지 확인하세요. 🌐 웹을 OFF로 하고 질문할 수도 있습니다.'}:{r:'t',n:'오류',i:err.message};cur.log.push(it);add(it)}
  w.remove();busy=false;await saveChat()}
 $('#sd').onclick=send;init();
 </script></body></html>

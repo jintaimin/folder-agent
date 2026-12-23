@@ -60,6 +60,10 @@ dialog button{border:1px solid var(--ln);border-radius:10px;padding:8px 14px}dia
 #bud{margin:6px 8px 0;font-size:12px;color:var(--mut);display:flex;gap:8px}
 #att{display:flex;flex-wrap:wrap;gap:6px}#att:not(:empty){margin-bottom:8px}#att span{background:var(--ub);border-radius:10px;padding:4px 8px;font-size:13px}
 dialog select{width:100%;font:inherit;padding:10px;margin:6px 0 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:inherit}dialog label{font-size:13px;color:var(--mut)}
+#sh{max-height:88vh;overflow:auto}.mf{padding:0 8px}
+.mf input:not([type=checkbox]),.mf textarea{display:block;width:100%;font:inherit;padding:10px;margin:6px 0;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:inherit;height:auto;max-height:none;resize:vertical}
+.mf button{display:block;width:100%;margin:6px 0;padding:11px;border-radius:12px;border:1px solid var(--ln)}.mf button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ml{font-size:13px;color:var(--mut);margin-top:8px}#matt label{display:block;font-size:14px;padding:3px 0}
 </style></head><body>
 <header><button id="mn" aria-label="메뉴"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg></button><div id="ttl">새 채팅</div><button id="nw" aria-label="새 채팅"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a1.8 1.8 0 0 1 2.5 2.5L12 15l-3.5 1 1-3.5z"/></svg></button></header>
 <div id="log"></div>
@@ -69,7 +73,7 @@ dialog select{width:100%;font:inherit;padding:10px;margin:6px 0 12px;border:1px 
 <div id="dr"><div class="dh"><i>✺</i>Folder Agent</div><button class="nr" id="nb"><span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M12 5v14M5 12h14"/></svg></span>새 채팅</button>
 <input id="sr" placeholder="채팅 검색"><div class="lb">최근 채팅</div><div id="cl"></div>
 <div class="ft"><small id="fn">작업 폴더</small><button id="bd">폴더 이동·만들기</button><button id="bo">앱 내부 폴더</button><button id="bp">기기 폴더 선택</button><button id="ib">가져오기</button><button id="dl">내려받기</button><button id="bk">API 키</button>
-<input type="file" id="imp" multiple hidden><small>버전 v9 · 2026-12-21</small></div></div>
+<input type="file" id="imp" multiple hidden><small>버전 v10 · 2026-12-21</small></div></div>
 <div id="sh"></div>
 <dialog id="dlec"><h3>📘 강의 교안 만들기</h3>
 <label>녹취 파일 (txt)</label><select id="lf"></select>
@@ -105,8 +109,8 @@ function list(){const t=$('#sr').value.toLowerCase(),el=$('#cl');el.innerHTML=''
   d.lastChild.onclick=async()=>{if(!confirm('이 채팅을 삭제할까요?'))return;chats=chats.filter(x=>x!==c);try{await cdir.removeEntry(c.id+'.json')}catch(e){}if(c===cur)newChat();else list()};
   el.append(d)}}
 function add(it){const d=document.createElement('div');
- if(it.r==='u'){d.className='u';d.textContent=(it.f?'📁 ':'')+it.t}else if(it.r==='a'){d.className='a';d.innerHTML='<div class="at">'+md(it.t)+'</div><div class="ax"><button class="cp" aria-label="복사"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button class="cp dc" aria-label="문서로 만들기"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></button></div>';d.querySelector('.dc').onclick=()=>showDoc(it);d.querySelector('.cp').onclick=e=>{try{navigator.clipboard.writeText(it.t)}catch(x){}const b=e.currentTarget;b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}}
- else if(it.r==='e'){d.className='t';d.innerHTML=it.t}else{d.className='t';d.textContent='🔧 '+it.n+' '+JSON.stringify(it.i).slice(0,50)}
+ if(it.r==='u'){d.className='u';d.textContent=(it.f?'📁 ':'')+it.t}else if(it.r==='a'){d.className='a';d.innerHTML='<div class="at">'+md(it.t)+'</div><div class="ax"><button class="cp" aria-label="복사"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button class="cp dc" aria-label="문서로 만들기"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></button><button class="cp mb" aria-label="메일로 전달"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button></div>';d.querySelector('.dc').onclick=()=>showDoc(it);d.querySelector('.mb').onclick=()=>openMail({subject:cur.title,body:it.t});d.querySelector('.cp').onclick=e=>{try{navigator.clipboard.writeText(it.t)}catch(x){}const b=e.currentTarget;b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)}}
+ else if(it.r==='e'){d.className='t';d.innerHTML=it.t;const mm=d.querySelector('[data-mail]');if(mm)mm.onclick=ev=>{ev.preventDefault();openMail(it.d)}}else{d.className='t';d.textContent='🔧 '+it.n+' '+JSON.stringify(it.i).slice(0,50)}
  $('#log').append(d);$('#log').scrollTop=1e9;return d}
 function render(){$('#ttl').textContent=cur.title;$('#md').textContent=mn(cur.model)+' ▾';const g=$('#log');g.innerHTML='';
  if(!cur.log.length)g.innerHTML='<div class="hi"><i>✺</i>무엇을 도와드릴까요?<p>폴더의 파일을 읽고 수정하며 함께 일합니다</p></div>';
@@ -135,7 +139,7 @@ async function walk(d,b){let o=[];for await(const[n,h]of d.entries()){if(n==='.g
 async function wr(p,c){const[d,n]=await rs(p,1);const w=await(await d.getFileHandle(n,{create:true})).createWritable();await w.write(c);await w.close()}
 async function rd(p){const b=await rb(p);try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){try{return new TextDecoder('euc-kr').decode(b)}catch(e2){return new TextDecoder().decode(b)}}}
 async function tool(n,a){
- try{
+ outFile=null;try{
   if(OFFICE[n])return await OFFICE[n](a);
   if(n==='list_files')return(await walk(root,'')).join('\n').slice(0,8000)||'(비어 있음)';
   if(n==='read_file'){const t=await rd(a.path),o=+a.offset||0,c=t.slice(o,o+30000);return c+(o+30000<t.length?`\n[전체 ${t.length}자 중 ${o}~${o+c.length}자. 이어 읽으려면 offset=${o+c.length}]`:'')}
@@ -177,7 +181,7 @@ function askTopup(t){const b=bl();$('.hi')?.remove();$('#q').value='';$('#q').st
  d.querySelector('.y').onclick=()=>{topup();d.remove();const it={r:'a',t:'✅ 충전 완료 — 사용 한도 $'+CAP+'가 추가되었습니다. 이어서 질문하세요.'};cur.log.push(it);add(it);$('#q').value=t;send()}}
 function fixApi(){const k=cur.api.findIndex(m=>m.role==='assistant'&&Array.isArray(m.content)&&m.content.some(b=>b.type==='tool_use'&&!b.id));if(k>=0)cur.api=cur.api.slice(0,Math.max(0,k-1))}
 let fm=L.fm==='1';
-const dt=()=>' 오늘 날짜: '+new Date().toLocaleDateString('ko-KR'),SYS_F=()=>'당신은 Claude입니다. 사용자가 작업 폴더의 파일을 다루는 질문을 했습니다. 필요하면 도구로 파일을 확인·수정하고, 변경은 필요한 만큼만 하며, 한국어로 간결히 답하세요. 최신 정보가 필요하면 웹 검색을 쓰고 출처를 밝히세요. Word·Excel·PowerPoint·PDF는 read_document로 읽고 create_*/edit_*/pdf_* 도구로 만들거나 수정합니다(수정 시 원본은 자동 백업, 경로에 확장자 포함). 웹 검색 결과나 앞선 답변을 문서로 만들어 달라고 하면 그 내용을 충실히 담아 생성하세요. 새 폴더는 make_folder, 강의 녹취록(txt)을 교안 PDF로는 make_lecture_handout, 마크다운을 PDF/Word로는 convert_markdown을 씁니다. 긴 텍스트는 read_file의 offset으로 이어 읽으세요.'+dt(),SYS_G=()=>'당신은 Claude입니다. 폴더의 파일을 읽거나 수정하는 도구는 쓰지 말고 한국어로 간결히 답하세요. 단, 사용자가 Word·Excel·PowerPoint·PDF 문서 생성이나 강의 교안(make_lecture_handout), 폴더 생성(make_folder)을 요청하면 해당 도구를 쓰세요. 뉴스 등 최신 정보가 필요하면 웹 검색을 사용하고 출처를 밝히세요.'+dt();
+const dt=()=>' 오늘 날짜: '+new Date().toLocaleDateString('ko-KR'),SYS_F=()=>'당신은 Claude입니다. 사용자가 작업 폴더의 파일을 다루는 질문을 했습니다. 필요하면 도구로 파일을 확인·수정하고, 변경은 필요한 만큼만 하며, 한국어로 간결히 답하세요. 최신 정보가 필요하면 웹 검색을 쓰고 출처를 밝히세요. Word·Excel·PowerPoint·PDF는 read_document로 읽고 create_*/edit_*/pdf_* 도구로 만들거나 수정합니다(수정 시 원본은 자동 백업, 경로에 확장자 포함). 웹 검색 결과나 앞선 답변을 문서로 만들어 달라고 하면 그 내용을 충실히 담아 생성하세요. 새 폴더는 make_folder, 강의 녹취록(txt)을 교안 PDF로는 make_lecture_handout, 마크다운을 PDF/Word로는 convert_markdown을 씁니다. 긴 텍스트는 read_file의 offset으로 이어 읽으세요. 스캔 PDF·사진은 read_visual, 메일 전달은 prepare_email(초안을 화면에 띄우고 사용자가 직접 발송), 인터넷 주소(URL)는 web_fetch로 읽으세요.'+dt(),SYS_G=()=>'당신은 Claude입니다. 폴더의 파일을 읽거나 수정하는 도구는 쓰지 말고 한국어로 간결히 답하세요. 단, 사용자가 Word·Excel·PowerPoint·PDF 문서 생성이나 강의 교안(make_lecture_handout), 폴더 생성(make_folder), 메일 전달(prepare_email)을 요청하면 해당 도구를 쓰세요. 인터넷 주소(URL)는 web_fetch로 읽으세요. 뉴스 등 최신 정보가 필요하면 웹 검색을 사용하고 출처를 밝히세요.'+dt();
 let wm=L.wm!=='0';
 function setWs(){const f=$('#ws');f.textContent='🌐 웹';f.style.display=wm?'':'none'}
 $('#ws').onclick=()=>{wm=!wm;L.wm=wm?'1':'0';setWs()};setWs();
@@ -185,8 +189,8 @@ function setFo(){const f=$('#fo');f.textContent='📁 폴더';f.style.display=fm
 $('#fo').onclick=()=>{fm=!fm;L.fm=fm?'1':'0';setFo()};setFo();
 function showPlus(){const g=$('#sh');
  const row=(ic,t,ds,on,k)=>`<div class="mi" data-k="${k}"><div>${ic} ${t}<small>${ds}</small></div>${on===null?'':`<i class="sw${on?' on':''}"></i>`}</div>`;
- g.innerHTML=row('📁','폴더 작업','작업 폴더의 파일을 읽고 수정',fm,'fo')+row('🌐','웹 검색','뉴스 등 최신 정보 검색',wm,'ws')+row('📎','파일 첨부','작업 폴더에 저장하고 질문에 첨부',null,'im')+row('📘','강의 교안 만들기','녹취 txt → 교안 PDF',null,'lec')+row('📂','폴더 이동·만들기','작업 폴더를 바꾸거나 새로 만들기',null,'fd');
- g.querySelectorAll('.mi').forEach(r=>r.onclick=()=>{const k=r.dataset.k;if(k==='fo'){fm=!fm;L.fm=fm?'1':'0';setFo();showPlus()}else if(k==='ws'){wm=!wm;L.wm=wm?'1':'0';setWs();showPlus()}else if(k==='lec'){closeDr();openLec()}else if(k==='fd'){showFolders()}else{closeDr();$('#imp').click()}});
+ g.innerHTML=row('📁','폴더 작업','작업 폴더의 파일을 읽고 수정',fm,'fo')+row('🌐','웹 검색','뉴스 등 최신 정보 검색',wm,'ws')+row('📎','파일 첨부','작업 폴더에 저장하고 질문에 첨부',null,'im')+row('📘','강의 교안 만들기','녹취 txt → 교안 PDF',null,'lec')+row('📂','폴더 이동·만들기','작업 폴더를 바꾸거나 새로 만들기',null,'fd')+row('✉','마지막 답변을 메일로','공유 시트·메일 앱으로 전달',null,'ml');
+ g.querySelectorAll('.mi').forEach(r=>r.onclick=()=>{const k=r.dataset.k;if(k==='fo'){fm=!fm;L.fm=fm?'1':'0';setFo();showPlus()}else if(k==='ws'){wm=!wm;L.wm=wm?'1':'0';setWs();showPlus()}else if(k==='lec'){closeDr();openLec()}else if(k==='fd'){showFolders()}else if(k==='ml'){const l=[...cur.log].reverse().find(x=>x.r==='a');openMail({subject:cur.title,body:l?l.t:''})}else{closeDr();$('#imp').click()}});
  g.classList.add('o');$('#ov').style.display='block'}
 $('#pl').onclick=showPlus;
 /* ===== MS 오피스 / PDF 문서 도구 (필요할 때만 라이브러리를 불러옴) ===== */
@@ -209,7 +213,7 @@ async function readDoc(p){const ext=p.split('.').pop().toLowerCase();
  if(ext==='pptx'){await lib('jszip');const z=await JSZip.loadAsync(await rb(p));const ns=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>a.match(/\d+/)[0]-b.match(/\d+/)[0]),o=[];
   for(const n of ns){const d=xp(await z.file(n).async('string'));o.push(`--- 슬라이드 ${n.match(/\d+/)[0]} ---\n`+[...d.getElementsByTagNameNS(ANS,'p')].map(q=>[...q.getElementsByTagNameNS(ANS,'t')].map(t=>t.textContent).join('')).filter(x=>x.trim()).join('\n'))}return o.join('\n')}
  if(ext==='pdf'){await lib('pdfjs');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:await rb(p)}).promise,o=[];
-  for(let i=1;i<=pdf.numPages;i++){const c=await(await pdf.getPage(i)).getTextContent();o.push(`--- ${i}쪽 ---\n`+c.items.map(x=>x.str).join(' '))}return o.join('\n')||'(내용 없음)'}
+  for(let i=1;i<=pdf.numPages;i++){const c=await(await pdf.getPage(i)).getTextContent();o.push(`--- ${i}쪽 ---\n`+c.items.map(x=>x.str).join(' '))}const jt=o.join('\n');return jt.replace(/--- \d+쪽 ---|\s/g,'').length<30*pdf.numPages?jt+'\n[안내] 텍스트가 거의 없는 스캔 PDF입니다. read_visual 도구로 읽으세요.':jt}
  return await rd(p)}
 async function mkDocx(blocks){await lib('docx');const D=docx,F='맑은 고딕',ch=[];let n=0;const run=(t,o={})=>new D.TextRun({text:String(t),font:F,...o});
  const HL=[D.HeadingLevel.HEADING_1,D.HeadingLevel.HEADING_2,D.HeadingLevel.HEADING_3,D.HeadingLevel.HEADING_4],SZ=[40,32,28,24];
@@ -367,16 +371,47 @@ $('#lfu').onchange=async e=>{const f=e.target.files[0];if(!f)return;await wr(f.n
 $('#lx').onclick=()=>$('#dlec').close();
 $('#lgo').onclick=()=>{const p=$('#lf').value;if(!p)return alert('녹취 txt 파일을 선택하세요');$('#dlec').close();fm=true;L.fm='1';setFo();
  $('#q').value=`강의 녹취록 '${p}' 으로 make_lecture_handout 도구를 사용해 강의 교안 PDF를 만들어 주세요. 제목: ${$('#lt').value.trim()||'(녹취 내용에서 정해 주세요)'}, 상세도: ${$('#ll').value}, 대상: ${$('#la').value.trim()||'일반 수강생'}.`;sdState();send()};
+/* ===== 메일 전달 · 스캔/이미지 판독 ===== */
+const MIME={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',txt:'text/plain',md:'text/markdown',csv:'text/csv',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg'};
+const fileCache={};
+async function mailFile(p){if(!fileCache[p])fileCache[p]=new File([await rb(p)],p.split('/').pop(),{type:MIME[p.split('.').pop().toLowerCase()]||'application/octet-stream'});return fileCache[p]}
+async function openMail(d){d=d||{};const g=$('#sh');const all=(await walk(root,'')).filter(p=>/\.(pdf|docx|xlsx|pptx|txt|md|csv|png|jpe?g)$/i.test(p)).slice(0,60),to=d.to||L.mto||'tmkim3@soulbrain.co.kr';
+ g.innerHTML=`<div class="mi" style="font-weight:600">✉ 메일로 전달</div><div class="mf"><input id="mto" type="email" value="${esc(to).replace(/"/g,'&quot;')}" placeholder="받는 사람"><input id="msub" value="${esc(d.subject||cur.title).replace(/"/g,'&quot;')}" placeholder="제목"><textarea id="mbody" rows="6">${esc(d.body||'')}</textarea>
+<div class="ml">첨부 파일 (공유 시트로 보낼 때만 첨부됩니다)</div><div id="matt">${all.length?all.map(p=>`<label><input type="checkbox" data-p="${esc(p).replace(/"/g,'&quot;')}" ${(d.atts||[]).includes(p)?'checked':''}> ${esc(p)}</label>`).join(''):'<small>작업 폴더에 첨부할 파일이 없습니다</small>'}</div>
+<button class="p" id="msh">공유 시트로 보내기 (첨부 가능)</button><button id="mml">메일 앱으로 작성 (받는 사람 자동 입력)</button><button id="mcp">본문 복사</button></div>`;
+ const sel=()=>[...g.querySelectorAll('#matt input:checked')].map(i=>i.dataset.p),info=()=>({to:$('#mto').value.trim(),sub:$('#msub').value.trim(),body:$('#mbody').value});
+ g.querySelectorAll('#matt input').forEach(i=>i.onchange=()=>{if(i.checked)mailFile(i.dataset.p)});sel().forEach(p=>mailFile(p));
+ $('#msh').onclick=async()=>{const m=info();L.mto=m.to;let fs=sel().map(p=>fileCache[p]);if(fs.some(x=>!x))fs=await Promise.all(sel().map(mailFile));const data={title:m.sub,text:m.body};
+  try{if(fs.length){if(navigator.canShare&&navigator.canShare({files:fs}))data.files=fs;else alert('이 브라우저는 파일 공유를 지원하지 않아 본문만 공유합니다')}
+   if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(m.body);alert('공유를 지원하지 않아 본문을 복사했습니다')}}catch(e){if(e.name!=='AbortError')alert('공유 실패: '+e.message)}};
+ $('#mml').onclick=()=>{const m=info();L.mto=m.to;try{navigator.clipboard.writeText(m.body).catch(()=>{})}catch(e){}const b=m.body.length>1500?m.body.slice(0,1500)+'\n\n…(전문은 복사되어 있습니다. 붙여넣기 하세요)':m.body,a=document.createElement('a');a.href='mailto:'+encodeURIComponent(m.to).replace(/%40/g,'@')+'?subject='+encodeURIComponent(m.sub)+'&body='+encodeURIComponent(b);document.body.append(a);a.click();a.remove()};
+ $('#mcp').onclick=async()=>{try{await navigator.clipboard.writeText(info().body);$('#mcp').textContent='복사됨 ✓'}catch(e){alert('복사 실패')}};
+ g.classList.add('o');$('#ov').style.display='block'}
+OFFICE.prepare_email=async a=>{const d={to:a.to,subject:a.subject,body:a.body,atts:a.attachments||[]},it={r:'e',t:'✉ 메일 초안 준비됨 — <a href="#" data-mail="1">메일 열기</a> (확인 후 직접 발송)',d};cur.log.push(it);add(it);return'메일 초안을 화면에 표시했습니다. 사용자가 [메일 열기]에서 직접 발송해야 합니다. 발송이 끝났다고 단정하지 마세요.'};
+const IMGM={png:1,jpg:1,jpeg:1,gif:1,webp:1,heic:1};
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+async function toJpeg(bytes,type){const bm=await createImageBitmap(new Blob([bytes],{type})),s=Math.min(1,1568/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bm.width*s));c.height=Math.max(1,Math.round(bm.height*s));c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise((ok,no)=>c.toBlob(async b=>b?ok(new Uint8Array(await b.arrayBuffer())):no(Error('이미지 변환 실패')),'image/jpeg',.85))}
+OFFICE.read_visual=async a=>{const p=a.path,ext=p.split('.').pop().toLowerCase(),q=a.question||'이 문서/이미지의 모든 텍스트를 읽기 순서대로 그대로 옮겨 적고, 표는 마크다운 표로, 그림·도표는 [그림: 간단한 설명]으로 적으세요.';let block,note='';
+ if(ext==='pdf'){await lib('pdflib');const s=await PDFLib.PDFDocument.load(await rb(p)),n=s.getPageCount(),idx=a.pages?pgs(a.pages,n):[...Array(Math.min(n,20)).keys()],o=await PDFLib.PDFDocument.create();(await o.copyPages(s,idx)).forEach(g=>o.addPage(g));
+  block={type:'document',source:{type:'base64',media_type:'application/pdf',data:b64(await o.save())}};if(!a.pages&&n>20)note=`\n[총 ${n}쪽 중 1~20쪽만 처리했습니다. 나머지는 pages로 지정하세요]`}
+ else if(IMGM[ext]){const t={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',heic:'image/heic'}[ext];block={type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64(await toJpeg(await rb(p),t))}}}
+ else return'지원하지 않는 형식입니다(PDF, 이미지만 가능)';
+ if(blocked())throw Error('30일 사용 한도에 도달해 중단했습니다');
+ const r=await apiCall(cur.model,'당신은 문서·이미지 판독 도우미입니다. 보이는 내용만 정확히 옮기고 추측하지 않습니다.',[{role:'user',content:[block,{type:'text',text:q}]}],8000);return(r.text+note).slice(0,30000)};
+OTOOLS.push(TD('read_visual','스캔 PDF나 이미지(png/jpg/webp/gif)를 시각으로 읽어 글자를 추출하거나 질문에 답함. 텍스트가 없는 PDF, 사진, 캡처에 사용',{path:SS('PDF 또는 이미지 경로'),question:SS('읽는 목적/질문(생략하면 전체 텍스트 추출)'),pages:SS("PDF 쪽 범위 예: '1-5' (생략하면 최대 20쪽)")},['path']),
+ TD('prepare_email','메일 초안을 화면에 표시함(사용자가 직접 확인 후 발송). 답변이나 문서를 메일로 전달할 때 사용',{to:SS('받는 사람(생략하면 기본 수신자)'),subject:SS('제목'),body:SS('본문'),attachments:{type:'array',items:{type:'string'},description:'첨부할 작업 폴더 내 파일 경로 목록'}},['subject','body']));
+CREATE.push('prepare_email');
 async function run(){const F=fm,W=wm;
  for(let i=0;i<20;i++){if(i>0&&blocked()){const it={r:'e',t:'⚠️ 30일 사용 한도에 도달해 작업을 중단했습니다.'};cur.log.push(it);add(it);return}
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':L.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:cur.model,max_tokens:16000,system:F?SYS_F():SYS_G(),tools:[...TOOLS,...OTOOLS,...(W?[{type:'web_search_20250305',name:'web_search',max_uses:5}]:[])],messages:cur.api})});
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':L.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:cur.model,max_tokens:16000,system:F?SYS_F():SYS_G(),tools:[...TOOLS,...OTOOLS,...(W?[{type:'web_search_20250305',name:'web_search',max_uses:5},{type:'web_fetch_20250910',name:'web_fetch',max_uses:5}]:[])],messages:cur.api})});
   const j=await r.json();if(!r.ok)throw Error(j.error?.message||r.status);if(j.usage)addCost(cost(cur.model,j.usage));
   const blocks=j.content,res=[],src=[];
   for(const b of j.content){
    if(b.type==='text'&&b.text.trim()){const it={r:'a',t:b.text};cur.log.push(it);add(it)}
    if(b.type==='tool_use'){const it={r:'t',n:b.name,i:b.input};cur.log.push(it);add(it);res.push({type:'tool_result',tool_use_id:b.id,content:(F||CREATE.includes(b.name))?await tool(b.name,b.input):'폴더 질문이 꺼져 있어 사용할 수 없습니다. 📁 폴더를 ON으로 바꾸세요.'});if(outFile){const nm=outFile.split('/').pop(),it2={r:'e',t:'📄 <a href="#" data-dl="'+esc(outFile).replace(/"/g,'&quot;')+'">'+esc(nm)+' 다운로드</a>'};cur.log.push(it2);add(it2);outFile=null}}
-   if(b.type==='server_tool_use'){const it={r:'t',n:'웹 검색',i:b.input};cur.log.push(it);add(it)}
-   if(b.type==='web_search_tool_result'&&Array.isArray(b.content))src.push(...b.content.filter(x=>x.url&&/^https?:/.test(x.url)))}
+   if(b.type==='server_tool_use'){const it={r:'t',n:b.name==='web_fetch'?'페이지 읽기':'웹 검색',i:b.input};cur.log.push(it);add(it)}
+   if(b.type==='web_search_tool_result'&&Array.isArray(b.content))src.push(...b.content.filter(x=>x.url&&/^https?:/.test(x.url)))
+   if(b.type==='web_fetch_tool_result'&&b.content&&/^https?:/.test(b.content.url||''))src.push({url:b.content.url,title:b.content.content&&b.content.content.title})}
   if(src.length){const seen=new Set(),ls=[];for(const x of src)if(!seen.has(x.url)&&ls.length<5){seen.add(x.url);ls.push(x)}
    const it={r:'e',t:'🌐 출처: '+ls.map(x=>`<a href="${x.url.replace(/["<>]/g,'')}" target="_blank">${esc(x.title||x.url)}</a>`).join(' · ')};cur.log.push(it);add(it)}
   cur.api.push({role:'assistant',content:blocks});if(!res.length){if(j.stop_reason==='pause_turn')continue;return}cur.api.push({role:'user',content:res});await saveChat()}}
